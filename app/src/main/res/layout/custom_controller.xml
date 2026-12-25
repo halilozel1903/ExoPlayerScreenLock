@@ -41,28 +41,15 @@
             android:contentDescription="@string/rewind"
             android:src="@drawable/ic_baseline_replay" />
 
-        <FrameLayout
+        <ImageView
+            android:id="@id/exo_play_pause"
+            style="@style/PlayerPrimaryControlButton"
             android:layout_width="64dp"
             android:layout_height="64dp"
             android:layout_marginStart="16dp"
-            android:layout_marginEnd="16dp">
-
-            <ImageView
-                android:id="@id/exo_play"
-                style="@style/PlayerPrimaryControlButton"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:contentDescription="@string/play"
-                android:src="@drawable/ic_baseline_play_arrow" />
-
-            <ImageView
-                android:id="@id/exo_pause"
-                style="@style/PlayerPrimaryControlButton"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:contentDescription="@string/pause"
-                android:src="@drawable/ic_baseline_pause" />
-        </FrameLayout>
+            android:layout_marginEnd="16dp"
+            android:contentDescription="@string/pause"
+            android:src="@drawable/ic_baseline_pause" />
 
         <ImageView
             android:id="@id/exo_ffwd"

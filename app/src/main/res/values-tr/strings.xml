@@ -5,7 +5,6 @@
     <string name="exit_full_screen">Tam ekrandan çık</string>
     <string name="lock_controls">Kontrolleri kilitle</string>
     <string name="unlock_controls">Kontrollerin kilidini aç</string>
-    <string name="play">Oynat</string>
     <string name="pause">Duraklat</string>
     <string name="rewind">5 saniye geri sar</string>
     <string name="fast_forward">5 saniye ileri sar</string>

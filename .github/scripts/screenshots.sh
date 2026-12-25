@@ -32,6 +32,8 @@ for _ in 1 2 3 4 5; do
 done
 [ -n "$LOCK" ]
 [ -n "$FULL" ]
+# The video is paused, so the button plays it.
+bounds "Play" | grep .
 rm -f screenshots/failed-*
 adb exec-out screencap -p > screenshots/portrait.png
 adb shell input tap $LOCK

@@ -16,6 +16,8 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
+        app:pause_icon="@drawable/ic_baseline_pause"
+        app:play_icon="@drawable/ic_baseline_play_arrow"
         app:resize_mode="fit"
         app:show_buffering="when_playing"
         app:show_shuffle_button="false"
