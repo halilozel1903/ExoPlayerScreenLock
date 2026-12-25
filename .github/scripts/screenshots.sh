@@ -22,14 +22,23 @@ for n in ET.fromstring(sys.stdin.read()).iter("node"):
 
 launch
 sleep 25 # wait for the video
-tap_video
 # The controls hide after a few seconds while the video plays, and stay while it is paused.
-adb shell input tap 540 1200
-sleep 2
-LOCK="$(bounds "Lock controls")"
-FULL="$(bounds "Enter full screen")"
+LOCK=""
+for _ in 1 2 3 4 5; do
+  tap_video
+  adb shell input tap 540 1200
+  sleep 2
+  LOCK="$(bounds "Lock controls")"
+  FULL="$(bounds "Enter full screen")"
+  [ -z "$LOCK" ] || [ -z "$FULL" ] || break
+  adb exec-out screencap -p > screenshots/failed-controls.png
+  ui > screenshots/failed-controls.xml
+  adb shell input keyevent KEYCODE_WAKEUP
+  sleep 8 # until the controls are hidden again
+done
 [ -n "$LOCK" ]
 [ -n "$FULL" ]
+rm -f screenshots/failed-controls.*
 adb exec-out screencap -p > screenshots/portrait.png
 adb shell input tap $LOCK
 sleep 1
