@@ -8,7 +8,9 @@ A video player for Android with two features of the big streaming apps: full scr
 
 ## Screenshots
 
-<!-- shots -->
+| Portrait | Controls locked | Full screen |
+| :---: | :---: | :---: |
+| <img src="docs/screenshots/portrait.png" width="220" alt="Portrait"> | <img src="docs/screenshots/locked.png" width="220" alt="Controls locked"> | <img src="docs/screenshots/fullscreen.png" width="220" alt="Full screen"> |
 
 ## Custom controller
 
