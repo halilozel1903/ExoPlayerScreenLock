@@ -1,12 +1,6 @@
 #!/usr/bin/env bash
 source "$(dirname "$0")/lib.sh"
 
-# Taps the middle of the upper part of the video, which shows or hides the controls.
-tap_video() {
-  adb shell input tap 540 500
-  sleep 1
-}
-
 # Prints the middle of the view with this description.
 bounds() {
   ui | python3 -c '
@@ -25,12 +19,12 @@ sleep 25 # wait for the video
 # The controls hide after a few seconds while the video plays, and stay while it is paused.
 LOCK=""
 for _ in 1 2 3 4 5; do
-  tap_video
-  adb shell input tap 540 1200
+  adb shell "input tap 540 500; sleep 2; screencap -p /sdcard/shown.png; input tap 540 1238"
   sleep 2
   LOCK="$(bounds "Lock controls")"
   FULL="$(bounds "Enter full screen")"
   [ -z "$LOCK" ] || [ -z "$FULL" ] || break
+  adb exec-out cat /sdcard/shown.png > screenshots/failed-shown.png
   adb exec-out screencap -p > screenshots/failed-controls.png
   ui > screenshots/failed-controls.xml
   adb shell input keyevent KEYCODE_WAKEUP
@@ -38,7 +32,7 @@ for _ in 1 2 3 4 5; do
 done
 [ -n "$LOCK" ]
 [ -n "$FULL" ]
-rm -f screenshots/failed-controls.*
+rm -f screenshots/failed-*
 adb exec-out screencap -p > screenshots/portrait.png
 adb shell input tap $LOCK
 sleep 1
