@@ -3,16 +3,22 @@ package com.halil.ozel.exoplayerscreenlock
 import android.annotation.SuppressLint
 import android.content.pm.ActivityInfo
 import android.content.res.Configuration
+import android.graphics.Color
 import android.os.Bundle
 import android.view.View
 import android.widget.ImageView
 import android.widget.LinearLayout
 import androidx.activity.OnBackPressedCallback
+import androidx.activity.SystemBarStyle
+import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
+import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
+import androidx.media3.common.AudioAttributes
+import androidx.media3.common.C
 import androidx.media3.common.MediaItem
 import androidx.media3.exoplayer.ExoPlayer
 import com.halil.ozel.exoplayerscreenlock.databinding.ActivityMainBinding
@@ -33,43 +39,32 @@ class MainActivity : AppCompatActivity() {
     private var isLocked = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        val dark = SystemBarStyle.dark(Color.TRANSPARENT)
+        enableEdgeToEdge(dark, dark)
         super.onCreate(savedInstanceState)
         restorePlayerState(savedInstanceState)
-        configureEdgeToEdgePlayer()
         setView()
+        configureEdgeToEdgePlayer()
         bindControllerViews()
         setupControls()
         setupBackNavigation()
-        initializePlayer()
     }
 
     override fun onStart() {
         super.onStart()
-        if (player == null) initializePlayer()
-    }
-
-    override fun onResume() {
-        super.onResume()
-        if (player == null) initializePlayer()
+        initializePlayer()
         updateSystemBars()
-        player?.playWhenReady = playWhenReady
-    }
-
-    override fun onPause() {
-        savePlaybackState()
-        player?.pause()
-        super.onPause()
     }
 
     override fun onStop() {
-        savePlaybackState()
         releasePlayer()
         super.onStop()
     }
 
-    override fun onDestroy() {
-        releasePlayer()
-        super.onDestroy()
+    // The activity handles a rotation itself, so the video plays on.
+    override fun onConfigurationChanged(newConfig: Configuration) {
+        super.onConfigurationChanged(newConfig)
+        updateSystemBars()
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
@@ -87,9 +82,19 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun configureEdgeToEdgePlayer() {
-        WindowCompat.setDecorFitsSystemWindows(window, false)
         WindowCompat.getInsetsController(window, window.decorView).systemBarsBehavior =
             WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+
+        // The video fills the screen, and the controls stay clear of the bars and the camera.
+        val controls = findViewById<View>(R.id.controls)
+        val padding = controls.paddingLeft
+        ViewCompat.setOnApplyWindowInsetsListener(controls) { view, insets ->
+            val bars = insets.getInsets(
+                WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout()
+            )
+            view.setPadding(padding + bars.left, padding + bars.top, padding + bars.right, padding + bars.bottom)
+            insets
+        }
     }
 
     private fun bindControllerViews() {
@@ -119,9 +124,9 @@ class MainActivity : AppCompatActivity() {
             object : OnBackPressedCallback(true) {
                 override fun handleOnBackPressed() {
                     when {
+                        // The lock also keeps the back gesture from closing the video.
                         isLocked -> Unit
-                        isFullScreen || resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE ->
-                            exitFullScreen()
+                        isFullScreen -> exitFullScreen()
                         else -> {
                             isEnabled = false
                             onBackPressedDispatcher.onBackPressed()
@@ -141,11 +146,18 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun initializePlayer() {
-        if (player != null) return
-
         player = ExoPlayer.Builder(this)
             .setSeekBackIncrementMs(SEEK_INCREMENT_MILLIS)
             .setSeekForwardIncrementMs(SEEK_INCREMENT_MILLIS)
+            // Pauses for a phone call, and when headphones are unplugged.
+            .setAudioAttributes(
+                AudioAttributes.Builder()
+                    .setUsage(C.USAGE_MEDIA)
+                    .setContentType(C.AUDIO_CONTENT_TYPE_MOVIE)
+                    .build(),
+                true,
+            )
+            .setHandleAudioBecomingNoisy(true)
             .build()
             .also { exoPlayer ->
                 binding.player.player = exoPlayer
@@ -223,8 +235,9 @@ class MainActivity : AppCompatActivity() {
     }
 
     companion object {
+        /** A cartoon about video, made from Big Buck Bunny by the Blender Foundation. */
         private const val STREAM_URL =
-            "https://d1gnaphp93fop2.cloudfront.net/videos/multiresolution/rendition_new10.m3u8"
+            "https://storage.googleapis.com/shaka-demo-assets/bbb-dark-truths-hls/hls.m3u8"
         private const val SEEK_INCREMENT_MILLIS = 5_000L
         private const val KEY_PLAYBACK_POSITION = "playback_position"
         private const val KEY_PLAY_WHEN_READY = "play_when_ready"

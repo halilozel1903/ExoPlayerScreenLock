@@ -1,53 +1,47 @@
-# How to add Lock Screen 🔓 & Full Screen 📺 mod in ExoPlayer ▶️
+# ExoPlayer Screen Lock
+
+[![CI](https://github.com/halilozel1903/ExoPlayerScreenLock/actions/workflows/ci.yml/badge.svg)](https://github.com/halilozel1903/ExoPlayerScreenLock/actions/workflows/ci.yml)
 
 ![ExoPlayer](https://miro.medium.com/max/1400/1*4u9gHCST9NfXnr-xlUO9tg.png)
 
-**ExoPlayer** is an application level media player for Android. It provides an alternative to Android’s MediaPlayer API for playing audio and video both locally and over the Internet. ExoPlayer supports features not currently supported by Android’s MediaPlayer API, including **DASH** and **SmoothStreaming** adaptive playbacks. Unlike the MediaPlayer API, ExoPlayer is easy to customize and extend, and can be updated through Play Store application updates.
+A video player for Android with two features of the big streaming apps: full screen, and a lock that keeps a stray touch from stopping the video. Built with [Media3 ExoPlayer](https://developer.android.com/media/media3/exoplayer) and a custom controller in XML.
 
-ExoPlayer allows developers to create and use custom controllers. In the sample project we will do, we add icons for both full screen mode and screen locking.
+## Screenshots
 
-## Full Screen Mode 📺 
+<!-- shots -->
 
-Let's start with how we integrate Full Screen mode, which is one of the indispensable features in the streaming world, into our application. Netflix allows the user to watch directly in landscape mode. Some applications, for example TV+, allow the user to watch in both horizontal and vertical modes.
+## Custom controller
 
-![ExoPlayer](https://cdn-images-1.medium.com/max/2400/1*bT9StnFnLgvIT1huYMHvqg.png)
+`PlayerView` takes its controls from the layout in `app:controller_layout_id`. Views with a known id, such as `@id/exo_pause` and `@id/exo_progress`, work without any code. The layout is [`custom_controller.xml`](app/src/main/res/layout/custom_controller.xml), and it adds two buttons of its own, for the lock and for full screen. They are wired up in [`MainActivity`](app/src/main/java/com/halil/ozel/exoplayerscreenlock/MainActivity.kt).
 
-![ExoPlayer](https://cdn-images-1.medium.com/max/2400/1*IWVzHJkYCurv_IzPeC5Dkw.png)
+## Full screen
 
-## Screen Lock Mode 🔓
+The button turns the video to landscape and hides the system bars. The activity handles the rotation itself (`android:configChanges`), so the video plays on without a break. Back leaves full screen first and then the app.
 
-Another popular feature on Netflix recently is screen locking. The user can continue watching by locking the screen. When the screen is locked, it provides the opportunity to have pleasant moments by focusing directly on the relevant content without accessing the player. If the user wants to unlock the screen, he activates all the elements on the player screen by pressing the Lock icon.
+## Screen lock
 
-<img src="https://cdn-images-1.medium.com/max/2400/1*iRea2doBvLdK0syTGCtdmg.png" width="300" />   <img src="https://cdn-images-1.medium.com/max/2400/1*pnq8nE_HgvO9vRTXKzB2xw.png" width="300" />
+The lock hides all controls but itself, and the back gesture does nothing. Tap the video and then the lock to get the controls back.
 
-## Donation 💸
+## Playback in the background
 
-Do you want to support me? ☕
+The player is created in `onStart` and released in `onStop`. The position and the play state are kept, so the video goes on where it stopped.
 
-[!["Buy Me A Coffee"](https://www.buymeacoffee.com/assets/img/custom_images/orange_img.png)](https://www.buymeacoffee.com/halilozel1903)
+The video is Dark Truths, a cartoon made from Big Buck Bunny by the Blender Foundation (CC BY 3.0), hosted by the [Shaka Player](https://github.com/shaka-project/shaka-player) project.
 
-## License ℹ️
-```
-MIT License
+## Run it
 
-Copyright (c) 2023 Halil OZEL
+Open the project in a current Android Studio and run the `app` configuration, or build it from the command line with JDK 21:
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+```bash
+git clone https://github.com/halilozel1903/ExoPlayerScreenLock.git
+cd ExoPlayerScreenLock
+./gradlew installDebug
 ```
 
+## Support
+
+If this project helped you, you can [buy me a coffee](https://www.buymeacoffee.com/halilozel1903).
+
+## License
+
+MIT, see [LICENSE](LICENSE).
