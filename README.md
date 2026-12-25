@@ -26,7 +26,7 @@ The lock hides all controls but itself, and the back gesture does nothing. Tap t
 
 The player is created in `onStart` and released in `onStop`. The position and the play state are kept, so the video goes on where it stopped.
 
-The video is Dark Truths, a cartoon made from Big Buck Bunny by the Blender Foundation (CC BY 3.0), hosted by the [Shaka Player](https://github.com/shaka-project/shaka-player) project.
+The video is [Tears of Steel](https://mango.blender.org/), an open movie by the Blender Foundation (CC BY 3.0), hosted by the [Shaka Player](https://github.com/shaka-project/shaka-player) project.
 
 ## Run it
 

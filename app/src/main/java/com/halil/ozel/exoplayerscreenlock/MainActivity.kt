@@ -235,9 +235,9 @@ class MainActivity : AppCompatActivity() {
     }
 
     companion object {
-        /** A cartoon about video, made from Big Buck Bunny by the Blender Foundation. */
+        /** Tears of Steel, an open movie by the Blender Foundation. */
         private const val STREAM_URL =
-            "https://storage.googleapis.com/shaka-demo-assets/bbb-dark-truths-hls/hls.m3u8"
+            "https://storage.googleapis.com/shaka-demo-assets/tos/hls.m3u8"
         private const val SEEK_INCREMENT_MILLIS = 5_000L
         private const val KEY_PLAYBACK_POSITION = "playback_position"
         private const val KEY_PLAY_WHEN_READY = "play_when_ready"

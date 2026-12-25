@@ -7,7 +7,7 @@ tap_video() {
   sleep 1
 }
 
-# The controls hide after a few seconds, so the taps below don't look for the text first.
+# Prints the middle of the view with this description.
 bounds() {
   ui | python3 -c '
 import re, sys
@@ -21,11 +21,15 @@ for n in ET.fromstring(sys.stdin.read()).iter("node"):
 }
 
 launch
-sleep 15 # wait for the video
+sleep 25 # wait for the video
 tap_video
+# The controls hide after a few seconds while the video plays, and stay while it is paused.
+adb shell input tap 540 1200
+sleep 2
 LOCK="$(bounds "Lock controls")"
 FULL="$(bounds "Enter full screen")"
-[ -n "$LOCK" ] && [ -n "$FULL" ]
+[ -n "$LOCK" ]
+[ -n "$FULL" ]
 adb exec-out screencap -p > screenshots/portrait.png
 adb shell input tap $LOCK
 sleep 1
@@ -35,8 +39,6 @@ adb shell input tap $LOCK
 sleep 1
 adb shell input tap $FULL
 sleep 4
-adb shell input tap 300 300
-sleep 1
 adb exec-out screencap -p > screenshots/fullscreen.png
 adb shell input keyevent BACK
 sleep 3
